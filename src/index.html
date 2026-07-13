@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TCV Mod Manager</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/main.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">TCV Mod Manager</div>
+      <div id="status" class="status">Locating game...</div>
+    </header>
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search mods..." />
+      <button id="play" class="play">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Play
+      </button>
+      <button id="refresh" class="ghost">Refresh</button>
+    </div>
+    <div id="tabs" class="tabs"></div>
+    <main id="grid" class="grid"></main>
+    <div class="footer">
+      <span id="count" class="count"></span>
+    </div>
+    <div id="toasts" class="toasts"></div>
+  </body>
+</html>

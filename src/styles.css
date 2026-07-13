@@ -1,0 +1,242 @@
+:root {
+  --bg: #14151a;
+  --panel: #1d1f27;
+  --panel2: #262933;
+  --text: #e6e7ea;
+  --muted: #8b8f9a;
+  --accent: #e0483d;
+  --ok: #4caf7d;
+  --bad: #d9534f;
+  --line: #2e313c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+.status {
+  font-size: 13px;
+  color: var(--muted);
+}
+.status.ok {
+  color: var(--ok);
+}
+.status.bad {
+  color: var(--bad);
+}
+.toolbar {
+  display: flex;
+  gap: 10px;
+  padding: 14px 20px;
+  align-items: center;
+}
+.toolbar input {
+  flex: 1;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.toolbar input:focus {
+  border-color: var(--accent);
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  filter: brightness(1.08);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button.ghost {
+  background: var(--panel2);
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 20px 8px;
+}
+.tab {
+  background: var(--panel2);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tab:hover {
+  filter: brightness(1.12);
+}
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 6px 20px 20px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.thumb {
+  aspect-ratio: 16 / 10;
+  background: var(--panel2);
+  overflow: hidden;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.noimg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+.meta {
+  padding: 10px 12px 4px;
+  flex: 1;
+}
+.name {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.install {
+  margin: 10px 12px 12px;
+}
+.install.done {
+  background: var(--panel2);
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 40px 0;
+  font-size: 14px;
+}
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: 0 20px 30px;
+}
+.count {
+  color: var(--muted);
+  font-size: 13px;
+}
+.play {
+  background: var(--ok);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.play svg {
+  display: block;
+}
+.toasts {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 50;
+}
+.toast {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 18px 14px 14px;
+  min-width: 250px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  animation: toast-in 0.25s ease;
+}
+.toast.out {
+  animation: toast-out 0.3s ease forwards;
+}
+.toast .check {
+  flex-shrink: 0;
+  color: var(--ok);
+}
+.toast .msg {
+  font-size: 14px;
+  font-weight: 600;
+}
+.toast .bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--ok);
+  transform-origin: left center;
+  animation: toast-bar linear forwards;
+}
+@keyframes toast-bar {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(24px); }
+}
